@@ -7,14 +7,14 @@ PS = original Problem Statement (17 pages); RL = original Rule Language (16 page
 | PS 1–3 | Fictional bank, live English policy, no fraud classifier, session-scoped state | compiler, session, ledger | Implemented; official fixture and custom nights pass |
 | PS 4 | Build lock, evaluation window, no commits/deploys after lock | DEPLOYMENT.md | Operational, user must comply |
 | PS 5/5.1 | GET health, POST decide, synchronous JSON, status/error codes | main, schema, session | test_all_event_types, test_bad_json, failed compile; public HTTPS unverified |
-| PS 6 | Strict seq order, per-night isolation, duplicate exact cache, start first | session.Session, Registry | test_30_race_three_nights_and_large_int, test_duplicates_pending_completed_and_cancel, test_practice |
+| PS 6 | Strict seq order, per-night isolation, duplicate exact cache (received_at may differ), start first | session.Session, Registry | test_30_race_three_nights_and_large_int, test_duplicates_pending_completed_and_cancel, test_practice |
 | PS 6.1 | Actual decisions determine subsequent state, no hidden branch inference | Ledger | randomized ledger oracle, local only |
 | PS 6.2 | 1500ms monotonic gaps, 100ms wave, late stale, bursts | Session.drain | test_real_gap_stale_and_multiple_missing, test_many_disjoint_gaps_bounded_and_history, real replay/load |
-| PS 7.1/7.2 | Required envelope, exact type/timestamps, received_at ignored for state, unknown fields ignored | schema.validate | test_every_required_field, validation_repair; identity assumption documented |
+| PS 7.1/7.2 | Required envelope, exact type/timestamps, received_at ignored for state, unknown fields ignored | schema.validate | test_every_required_field, validation_repair; received_at identity clarified; extra fields assumption documented |
 | PS 7.3–7.6 | All event types, nested fields, enums, money amounts, optional memo, first_seen nullable required | SCHEMAS, normalize | all_event_types, every_required_field, validation_repair |
 | PS 7.7 | Config.accounts, config.rules, capacity, gap, timestamps | CONFIG, Ledger | start tests, journal recovery, capacity tests |
 | PS 7.8 | Full money example | validate, Ledger | official replay |
-| PS 8.1/8.2 | Response core fields, money explanation, exact ordered reasons/matches, facts union | ack, money, run_rules | replay 40 checks, facts_union test; reason aggregation ambiguous |
+| PS 8.1/8.2 | Response core fields, money explanation, exact ordered reasons/matches, facts union | ack, money, run_rules | replay 40 checks, facts_union test; winning-decision reasons and NONE filtering clarified; test_clarifications |
 | PS 8.3 | Fraud/system reason enums | schema.REASONS, evaluator, ledger | compiler cases, capacity/frozen/funds tests |
 | PS 8.4 | All contract errors, invalid no mutation, cached 422 | schema, Session, Ledger | bad_json, validation_repair, unknown_session, duplicate/stale, failed_compile |
 | PS 9 | Compile start and full replacement, metadata authority | Compiler, Session.process_pending | official paraphrases, failed update, cache and disabled tests |
@@ -28,7 +28,7 @@ PS = original Problem Statement (17 pages); RL = original Rule Language (16 page
 | PS 13 | HTTPS URL, GitHub, video | DEPLOYMENT.md, VIDEO.md | Not deployed/submitted; user must execute |
 | PS 14 | Practice fixture | scripts/replay_night.py | 7/7, 40 checks, actual wave [4,3] |
 | RL 1.1 | Ruleset/AST grammar, depth, authoritative metadata | schema.RULESET, validate_ast, Compiler | test_reject_invalid_ast, English goldens, cache/disabled |
-| RL 1.2 | priority/id, enabled, default, stop, freeze | Compiler, run_rules | facts_union, official replay; conflicting matches ambiguous |
+| RL 1.2 | priority/id, enabled, default, stop, freeze | Compiler, run_rules | facts_union, official replay; strictest outcome confirmed; test_clarifications |
 | RL 1.3 | recursive all/any/not and empty groups | evaluate | goldens, missing_negation, facts_union |
 | RL 1.4 | eq/neq/gt/gte/lt/lte/in/not_in/contains_any/is_missing; strict types, Unicode NFC/lowercase, null | evaluator.leaf | operator_semantics, missing_negation |
 | RL 1.5 | event fields, built-ins, unknown/nonapplicable missing | History.fact, EVENT_FACTS | builtin_values, unknown_window, schemas |

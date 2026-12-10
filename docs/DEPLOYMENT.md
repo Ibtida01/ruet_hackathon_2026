@@ -2,7 +2,7 @@
 
 ## Required decisions before 22:00 Bangladesh time, December 10, 2026
 
-1. Confirm organizer clarification about `OutcomePolicy` and Participant Guidelines, if available. Do not modify after contest lock.
+1. Apply the four organizer Discord clarifications (implemented in this revision); confirm Participant Guidelines, if available. Use a fresh database before evaluation if replacing an old test deployment; do not erase active evaluation state. Do not modify after contest lock.
 2. Select an always-on VM/hosting service with public HTTPS, stable internet to the compiler provider, enough API credits and rate limits for multiple simultaneous rule compilations. No verified provider or hosting account is available in this environment.
 3. Run `python -m scripts.preflight` with actual credentials. It must not rely on fallback. Run official fixture via the live compiler too; cold compile requires a fresh server or session. Check time budget under real network conditions. If provider cannot pass, choose a tested faster model/provider or use local-only knowingly; do not assume a slower reasoning model is better under 8s.
 4. Use a single worker and one replica. If using SQLite, mount a **durable** writable local disk/volume. Ephemeral container disk is not durable across replacement. Do not share SQLite between concurrent worker processes.

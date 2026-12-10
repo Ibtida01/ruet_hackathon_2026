@@ -105,7 +105,7 @@ def test_journal_restart_duplicate_failed_compile_and_gap(tmp_path):
             async def compile(self,*a):raise AssertionError('recovery must not compile')
         restarted=create_app(NoCompile(),db_path=path)
         async with client(restarted) as c:
-            assert await send(c,held)==b;assert await send(c,failed,422)=={'error':'COMPILATION_FAILED'}
+            assert await send(c,{**held,'received_at':ts(100)})==b;assert await send(c,{**failed,'received_at':ts(101)},422)=={'error':'COMPILATION_FAILED'}
             assert await send(c,event(2,'LOGIN'),409)=={'error':'STALE_SEQ'}
             assert (await send(c,event(6,'TRANSFER',amount=20)))['balance_after']==40
             ledger=restarted.state.registry.sessions['s'].ledger;assert ledger.balances=={'A1':40,'A2':40} and ledger.used.total()==2

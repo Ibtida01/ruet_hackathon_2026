@@ -66,13 +66,14 @@ def test_duplicates_pending_completed_and_cancel():
         app=create_app()
         async with client(app) as c:
             await send(c,start());e=event(3,'TRANSFER')
-            first=asyncio.create_task(send(c,e));await asyncio.sleep(.03);second=asyncio.create_task(send(c,e));await asyncio.sleep(.03)
+            first=asyncio.create_task(send(c,e));await asyncio.sleep(.03);second=asyncio.create_task(send(c,{**e,'received_at':ts(99)}));await asyncio.sleep(.03)
             assert await send(c,{**e,'amount':11},409)=={'error':'PAYLOAD_MISMATCH'}
             first.cancel()
             with pytest.raises(asyncio.CancelledError):await first
             await send(c,event(2,'LOGIN'));b=await second;assert b['balance_after']==90
             assert await send(c,{**e,'unused':'ignored'})==b
-            assert await send(c,{**e,'received_at':ts(100)},409)=={'error':'PAYLOAD_MISMATCH'}
+            assert await send(c,{**e,'received_at':ts(100)})==b
+            assert await send(c,{**e,'ts':ts(4),'received_at':ts(100)},409)=={'error':'PAYLOAD_MISMATCH'}
             assert (await send(c,event(4,'TRANSFER')))['balance_after']==80
     run(go())
 

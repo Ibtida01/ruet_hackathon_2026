@@ -86,7 +86,7 @@ flowchart TD
 
 ## Evidence
 
-- 508 automated tests passed locally, no skipped tests in that run.
+- 520 automated tests passed locally, no skipped tests in that run.
 - Official Night 0: 7/7 deliveries, 40 graded field/status checks; true out-of-order wave [4,3].
 - 49/49 historical feature names and 8/8 built-in facts exercised. Tests include exact time-window endpoints, distinct values, history after updates, missing keys and randomized reference scans.
 - 78 independently authored English/AST cases (regression corpus, not a held-out hidden distribution), plus official example rules. A failure found during local testing was corrected.
@@ -98,7 +98,7 @@ Details and reproducible evidence: `docs/TEST_REPORT.md`, `docs/practice-local.t
 
 ## Known limitations and deployment gates
 
-The original PDFs leave conflicting matched-rule outcomes and reason-code deduplication underspecified. The provisional policy is strongest decision (DECLINE > HOLD > APPROVE), ordered stable unique reasons, NONE only when no substantive reason exists. See `docs/ASSUMPTIONS.md` and change `OutcomePolicy` only if organizers clarify before lock.
+Organizer Discord clarifications supplied on December 10, 2026: strictest matched decision wins (DECLINE > HOLD > APPROVE); only winning-decision rules contribute reasons; omit NONE when substantive winning reasons exist; duplicate identity ignores received_at (which remains required and validated). All matched rule IDs and referenced facts remain unchanged. Stable reason deduplication remains an implementation assumption. See `docs/ASSUMPTIONS.md` and `docs/ORGANIZER_CLARIFICATIONS.md`. Use a fresh test/evaluation database for this revision; old journals with different cached mixed-rule responses may fail replay verification. Do not reset an active evaluation database.
 
 The English parser is not a complete proof of semantic compilation for arbitrary paraphrases. The live provider has not been tested because credentials are absent; its shape/guardrail protocol was tested with mocks. Local tests do not predict official hidden scores. Docker build, clean dependency installation in a new environment, public HTTPS, and 48-hour uptime were not verified here. No repository was published or deployment performed. A writable persistent volume is needed for journal recovery, and only one worker/replica may use it. Keep the service unchanged after lock.
 

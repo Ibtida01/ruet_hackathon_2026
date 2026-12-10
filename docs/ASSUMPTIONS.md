@@ -1,13 +1,13 @@
 # Assumptions and isolated policies
 
-Authority: Night_Watch_Problem_Statement.pdf (PS), Night_Watch_Rule_Language.pdf (RL), official Night 0. Participant Guidelines were not present. The master prompt is an implementation mandate, not a substitute for the PDFs.
+Authority: Night_Watch_Problem_Statement.pdf (PS), Night_Watch_Rule_Language.pdf (RL), official Night 0, and four organizer Discord clarifications supplied by the participant on December 10, 2026 (see `ORGANIZER_CLARIFICATIONS.md`). Participant Guidelines were not present. The master prompt is an implementation mandate, not a substitute for the PDFs.
 
 | Issue | Chosen policy | Location / impact |
 |---|---|---|
-| PS 8.2 and RL 1.2 do not explicitly define conflicting matched decisions | Strongest severity DECLINE > HOLD > APPROVE. No default contribution when a rule matches. | `evaluator.OutcomePolicy`; HIGH if official hidden rules disagree. Ask organizer immediately. |
-| Reasons from multiple rules | Stable deduplication in evaluation order; remove NONE when substantive reason present. | `OutcomePolicy.combine`; HIGH if duplicate reason semantics differ. |
+| Conflicting matched decisions (clarified) | Strongest severity DECLINE > HOLD > APPROVE. No default contribution when a rule matches. | `evaluator.OutcomePolicy`; organizer clarification 1. |
+| Reasons from multiple rules (clarified) | Only rules whose decision wins contribute reasons; remove NONE when substantive winning reason present. Stable deduplication in evaluation order retained as assumption. | `OutcomePolicy.combine`; organizer clarifications 2 and 4. |
 | Stop | Stop only after matching stop=true, not on an unmatched rule. Facts union still includes later enabled rules. | `evaluator.run_rules`; explicit official behavior. |
-| Payload identity versus ignored unlisted fields | Canonical structural JSON of normalized contractual fields. Unknown extras ignored at all levels; received_at and optional memo presence preserved. | `schema.validate`, `session.identity`; MEDIUM if grader compares ignored fields. |
+| Payload identity versus ignored unlisted fields | Canonical structural JSON of normalized contractual fields. Unknown extras ignored at all levels; received_at excluded from identity but still required, validated and preserved in the original event; optional memo presence preserved. | `schema.validate`, `session.identity`; Organizer clarification 3 resolves delivery timestamp; remaining assumption concerns ignored extra fields. |
 | Gap waiting across disjoint losses | A buffered higher seq starts accruing wait on admission. When a missing slot blocks it, wait up to its existing 1500ms deadline; skip contiguous missing seq up to earliest buffered event. A later pending entry does not reset an older deadline. Already-waited events do not wait another 1500ms for every separated hole. | `Session.drain`; MEDIUM. Keeps multi-gap bursts within 8s; official late test is well outside boundary. |
 | Timer/arrival boundary | If a missing event is already admitted when worker rechecks, process it in sequence. Otherwise skip and return STALE_SEQ on later admission. | `Session.drain`; edge ambiguity within scheduling tick. |
 | Conflicting analyst verdicts | First resolution determines money forever; any later FRAUD on an earlier transfer marks payee, even after LEGIT. Mark never removed. | `Ledger.verdict`; consistent with separate PS 10.4 fraud marking, but conflicting verdict order unspecified. |

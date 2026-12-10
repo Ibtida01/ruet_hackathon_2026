@@ -61,7 +61,8 @@ class OutcomePolicy:
         if not matched:return default['decision'],[default['reason']]
         outcomes=[r['then'] for r in matched]
         decision=max((x['decision'] for x in outcomes),key=cls.severity.get)
-        reasons=list(dict.fromkeys(x['reason'] for x in outcomes))
+        # Organizer clarification: only the winning decision contributes reasons.
+        reasons=list(dict.fromkeys(x['reason'] for x in outcomes if x['decision']==decision))
         return decision,[x for x in reasons if x!='NONE'] or ['NONE']
 
 def run_rules(rules,default,resolve):

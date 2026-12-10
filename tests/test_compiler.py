@@ -101,7 +101,7 @@ def test_all_facts_union_stop_defaults_and_policy():
     rule=lambda id,cond,d,reason,freeze=False,stop=False:{'id':id,'when':cond,'then':{'decision':d,'reason':reason,'freeze':freeze},'stop':stop}
     r=[rule('a',{'all':[]},'HOLD','MULE_ACTIVITY'),rule('b',{'any':[L('event.amount','gt',0),L('f.last_memo','eq','x')]},'DECLINE','CARD_TESTING',True,True),rule('c',L('account.balance','gt',2),'APPROVE','NONE')]
     vals={'event.amount':1,'f.last_memo':None,'account.balance':50}
-    assert run_rules(r,{'decision':'APPROVE','reason':'NONE'},vals.get)==('DECLINE',['MULE_ACTIVITY','CARD_TESTING'],['a','b'],True,{'f.last_memo':None,'account.balance':50})
+    assert run_rules(r,{'decision':'APPROVE','reason':'NONE'},vals.get)==('DECLINE',['CARD_TESTING'],['a','b'],True,{'f.last_memo':None,'account.balance':50})
     assert evaluate({'all':[]},vals.get) and not evaluate({'any':[]},vals.get)
     assert run_rules([],{'decision':'HOLD','reason':'CARD_TESTING'},vals.get)==('HOLD',['CARD_TESTING'],[],False,{})
 

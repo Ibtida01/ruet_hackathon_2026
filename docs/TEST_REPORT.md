@@ -4,7 +4,7 @@
 
 Python 3.13.5, Linux x86_64, five visible logical CPUs, single Uvicorn worker. Packages pinned to versions present in the environment. No real API key, no Docker executable. Tests run with installed dependencies; clean package installation and Docker build are unverified locally. The included CI is configured to exercise them on a fresh runner.
 
-Final local run:
+Original local run:
 
 ```text
 508 passed in 4.67s
@@ -53,4 +53,8 @@ Raw measurements: `benchmark-memory.json`, `benchmark-sqlite.json`. Reproduce wi
 - Fresh environment dependency install, Docker build/run, deployment HTTPS and 48-hour availability remain unverified.
 - No official hidden grader, real fraud dataset, or benchmark Taka score. No claim of 100/100.
 - Feature coverage covers every concrete name but not every possible cross-product of event histories and operators. Full free-English coverage is not proved; the API provider must be evaluated against more independent paraphrases before lock.
-- Official ambiguity about conflicting outcomes/reasons is isolated; organizer clarification would be especially valuable.
+- Organizer Discord clarifications supplied on December 10 now resolve conflicting outcomes, winning reasons, NONE filtering and received_at identity. See the regression results below.
+
+## December 10 clarification regression
+
+After applying organizer clarifications (see `ORGANIZER_CLARIFICATIONS.md`), the full suite passed **520 tests in 4.52s**, zero skipped; 12 new cases plus strengthened existing duplicate and reason assertions. Official Night 0 passed 7/7 deliveries and 40 checks in the in-process HTTP harness (31.51 ms maximum client latency). `compileall` passed. Actual process-kill restart smoke passed with a changed delivery timestamp (restart readiness 0.794s). Earlier real TCP benchmark measurements above are from the original version and were not rerun for this narrowly scoped patch. Live compiler, Docker and public hosting remain unverified.

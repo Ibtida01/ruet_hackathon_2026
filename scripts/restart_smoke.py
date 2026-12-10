@@ -2,7 +2,7 @@
 import os,subprocess,sys,tempfile,time,socket,json
 from pathlib import Path
 import httpx
-from tests.helpers import start,internal,event,rules
+from tests.helpers import start,internal,event,rules,ts
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
                     assert post(st)['decision']=='ACK';b=post(held);assert b['decision']=='HOLD' and b['balance_after']==60
                 p.kill();p.wait();p,second=launch()
                 with httpx.Client(base_url=base,timeout=8) as c:
-                    assert post(held)==b
+                    assert post({**held,'received_at':ts(100)})==b
                     assert post(event(3,'ANALYST_VERDICT',ref_seq=2,verdict='LEGIT'))['decision']=='ACK'
                     recv=event(4,'SALARY_CREDIT',customer={'id':'C2','segment':'GENERAL','age_band':'26-35','account_age_days':100,'last_active_days':0,'avg_monthly_out':1000,'home_geo':'Dhaka'},account_id='A2',amount=1)
                     assert post(recv)['balance_after']==41

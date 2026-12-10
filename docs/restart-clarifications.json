@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "first_readiness_s": 0.903,
+  "restart_readiness_s": 0.794,
+  "cached_hold_unchanged": true,
+  "internal_credit_once": true,
+  "post_restart_balance_correct": true
+}

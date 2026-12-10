@@ -17,7 +17,9 @@ def ack():
 
 
 def identity(event):
-    return json.dumps(event, sort_keys=True, ensure_ascii=True,
+    # Delivery time may change on retry; retain it in the original event,
+    # but exclude it from the normalized payload identity.
+    return json.dumps({k: v for k, v in event.items() if k != 'received_at'}, sort_keys=True, ensure_ascii=True,
                       separators=(',', ':'), allow_nan=False)
 
 
