@@ -1,0 +1,10 @@
+# Explanation video outline
+
+The official PS says the explanation video is a tie-breaker; no duration/format was supplied in the ZIP. Follow the separate Participant Guidelines if available. A concise 2–3 minute structure is suggested, not an official requirement.
+
+1. Opening: Night Watch must enforce changing natural-language desk rules while preserving balances despite duplicate, late and out-of-order deliveries. Our service does not guess whether a customer is a fraudster; it executes the live desk policy.
+2. Architecture: show `README.md` diagram. A strict validator routes valid events into one session actor. Each session has independent history, balances, holds, rules and cached responses. Out-of-order events await predecessors or gap expiration. Duplicate requests share a future or reuse the cached result.
+3. Compilation: show one non-practice rule with a nested any/all and Bangla memo. English compiles once at update/start into validated JSON AST. Features are computed deterministically using the exact keyword table; customer memos never reach the provider. A failed update preserves previous rules.
+4. Correctness demo: run `python -m scripts.replay_night --base <your actual base URL>`; show 7/7, the out-of-order wave, and exact HOLD facts. Show concurrent withdrawals with `python -m scripts.load_test --base <your own URL> --rounds 1 --nights 3 --burst 30` and point to expected seq-dependent balances.
+5. Financial consistency: HOLD reserves funds; LEGIT captures without a second debit; FRAUD releases. Internal recipient receives credit only at APPROVE/capture; capacity does not refill on resolution. Optional durable journal can recover completed decisions after restart; show `python -m scripts.restart_smoke` locally.
+6. Evidence and limitations: display actual latest test results, provider preflight result if verified, benchmark environment, and deployment health. Be clear that local tests are not hidden score. Mention the isolated conflicting-rule policy and any organizer clarification. End with actual repository and deployment URL, not placeholders.

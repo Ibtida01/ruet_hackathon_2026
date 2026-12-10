@@ -1,0 +1,29 @@
+{
+  "base": "http://127.0.0.1:18765",
+  "nights": 12,
+  "burst_per_night": 30,
+  "simultaneous_nights": 3,
+  "money_requests": 360,
+  "start_requests": 12,
+  "status_counts": {
+    "200": 372
+  },
+  "decisions": {
+    "DECLINE": 180,
+    "APPROVE": 180
+  },
+  "elapsed_s": 2.02,
+  "all_requests_per_s": 184.2,
+  "money_latency_ms": {
+    "p50": 495.04,
+    "p95": 608.91,
+    "p99": 627.31,
+    "max": 641.87
+  },
+  "start_latency_ms": {
+    "first_observed": 2.91,
+    "p50": 20.95,
+    "max": 66.93
+  },
+  "server_peak_rss_mib": 115.13
+}

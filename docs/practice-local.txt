@@ -1,0 +1,8 @@
+seq=1 status=200 decision=ACK OK
+seq=2 status=200 decision=ACK OK
+seq=4 status=200 decision=ACK OK
+seq=3 status=200 decision=ACK OK
+seq=5 status=200 decision=ACK OK
+seq=6 status=200 decision=HOLD OK
+seq=7 status=200 decision=ACK OK
+7/7 deliveries; 40 graded field/status checks; max client latency 33.03 ms
